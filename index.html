@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riyadh Air — Fly with Pride</title>
+  <meta name="description" content="Riyadh Air — Saudi Arabia's premium airline. Book flights, explore destinations, and experience world-class hospitality.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== LOADER ===== -->
+<div id="page-loader">
+  <div class="loader-logo">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="32" r="30" stroke="rgba(255,255,255,.15)" stroke-width="2"/>
+      <path d="M12 36L28 18l8 10 8-12 8 20" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="32" cy="32" r="4" fill="#c9a84c"/>
+    </svg>
+    <span>RIYADH AIR</span>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div id="toast-container"></div>
+
+<!-- ===== ANNOUNCEMENT ===== -->
+<div id="announcement-bar">✦ New routes to 100+ destinations launching 2025 — Book early for the best fares ✦</div>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+
+    <!-- Logo -->
+    <a href="index.html" class="nav-logo" aria-label="Riyadh Air home">
+      <svg class="nav-logo-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/>
+        <path d="M10 28L22 14l6 8 6-9 8 15" stroke="#c9a84c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="24" cy="24" r="3" fill="#c9a84c"/>
+        <path d="M24 6v4M24 38v4M6 24h4M38 24h4" stroke="rgba(255,255,255,.3)" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="nav-logo-text">
+        <span class="en">RIYADH AIR</span>
+        <span class="ar">طيران الرياض</span>
+      </div>
+    </a>
+
+    <!-- Links -->
+    <ul class="nav-links">
+      <li><a href="#" class="active">Home</a></li>
+      <li class="has-dropdown">
+        <a href="#">Book</a>
+        <div class="dropdown-menu">
+          <a href="#">Flights</a>
+          <a href="#">Multi-City</a>
+          <a href="#">Manage Booking</a>
+          <a href="#">Check-in Online</a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="#">Destinations</a>
+        <div class="dropdown-menu">
+          <a href="#">Middle East</a>
+          <a href="#">Europe</a>
+          <a href="#">Asia</a>
+          <a href="#">Americas</a>
+        </div>
+      </li>
+      <li class="has-dropdown">
+        <a href="#">Experience</a>
+        <div class="dropdown-menu">
+          <a href="#">Business Class</a>
+          <a href="#">Economy Class</a>
+          <a href="#">Dining</a>
+          <a href="#">Entertainment</a>
+        </div>
+      </li>
+      <li><a href="#sfeer">Sfeer</a></li>
+      <li><a href="#flight-status">Flight Status</a></li>
+    </ul>
+
+    <!-- Actions -->
+    <div class="nav-actions">
+      <!-- Theme toggle -->
+      <button class="nav-icon-btn theme-toggle" title="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <!-- Search -->
+      <button class="nav-icon-btn" title="Search" onclick="document.getElementById('origin-input').focus();document.getElementById('flight-search').scrollIntoView({behavior:'smooth'})">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </button>
+      <!-- Profile -->
+      <button class="nav-icon-btn" title="My Account" onclick="showToast('Sign in coming soon','default','👤')">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <!-- CTA -->
+      <a href="#flight-search" class="nav-cta">Book Now</a>
+      <!-- Hamburger -->
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== MOBILE MENU ===== -->
+<div id="mobile-overlay"></div>
+<div id="mobile-menu">
+  <button class="mobile-close" id="mobile-close">✕</button>
+  <ul class="mobile-nav-links">
+    <li><span class="section-title">Book</span></li>
+    <li><a href="#">Flights</a></li>
+    <li><a href="#">Multi-City</a></li>
+    <li><a href="#">Manage Booking</a></li>
+    <li><span class="section-title">Explore</span></li>
+    <li><a href="#">Destinations</a></li>
+    <li><a href="#">Business Class</a></li>
+    <li><a href="#">Economy Class</a></li>
+    <li><span class="section-title">Account</span></li>
+    <li><a href="#">Sign In</a></li>
+    <li><a href="#sfeer">Sfeer Loyalty</a></li>
+    <li><a href="#flight-status">Flight Status</a></li>
+    <li><a href="#" class="mobile-cta">Book Now →</a></li>
+  </ul>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-video-wrap">
+    <img class="hero-bg-img"
+      src="https://picsum.photos/seed/riyadh-hero/1920/1080"
+      alt="Riyadh Air — Fly with Pride">
+  </div>
+  <div class="hero-content">
+    <svg class="hero-logo" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="45" cy="45" r="43" stroke="rgba(255,255,255,.2)" stroke-width="2"/>
+      <circle cx="45" cy="45" r="35" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+      <path d="M18 52L36 26l10 14 10-17 16 29" stroke="#c9a84c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="45" cy="45" r="5" fill="#c9a84c"/>
+      <path d="M45 8v8M45 74v8M8 45h8M74 45h8" stroke="rgba(255,255,255,.25)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <p class="hero-eyebrow">The Pride of Saudi Arabia</p>
+    <h1 class="hero-title">Fly Beyond<br><span>the Horizon</span></h1>
+    <p class="hero-subtitle">World-class hospitality, elevated above the clouds. Discover 100+ destinations with Riyadh Air's unmatched comfort and service.</p>
+    <div class="hero-btns">
+      <a href="#flight-search" class="btn">Book a Flight →</a>
+      <a href="#destinations" class="btn btn-outline">Explore Destinations</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ===== FLIGHT SEARCH ===== -->
+<div id="flight-search">
+  <div class="search-tabs">
+    <button class="search-tab active">One Way</button>
+    <button class="search-tab">Round Trip</button>
+    <button class="search-tab">Multi-City</button>
+  </div>
+  <div class="search-form-wrap">
+    <form class="search-form" id="flight-search-form">
+
+      <!-- Origin / Dest -->
+      <div class="search-field origin-dest">
+        <label>From</label>
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <input type="text" class="search-input" id="origin-input" placeholder="Riyadh (RUH)" value="">
+        </div>
+        <button type="button" class="swap-btn" id="swap-btn" title="Swap">⇄</button>
+      </div>
+
+      <div class="search-field">
+        <label>To</label>
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <input type="text" class="search-input" id="dest-input" placeholder="Dubai (DXB)" value="">
+        </div>
+      </div>
+
+      <!-- Dates -->
+      <div class="search-field">
+        <label>Departure Date</label>
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <input type="date" class="search-input" id="depart-date">
+        </div>
+      </div>
+
+      <div class="search-field">
+        <label>Return Date (optional)</label>
+        <div class="search-input-wrap">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <input type="date" class="search-input" id="return-date">
+        </div>
+      </div>
+
+      <!-- Passengers + Submit -->
+      <div style="display:flex;gap:10px;align-items:flex-end;position:relative">
+        <div class="search-field" style="flex:1;position:relative">
+          <label>Passengers</label>
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <button type="button" class="search-input passengers-input" id="passengers-btn" style="text-align:left;width:100%;height:48px;padding-left:38px;border-radius:var(--radius);border:1.5px solid var(--card-border);background:var(--bg);color:var(--text);font-size:14px;font-weight:500;cursor:pointer">
+              1 Passenger
+            </button>
+          </div>
+          <!-- Passenger popup -->
+          <div id="passengers-popup" style="display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:50;background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:20px;min-width:240px">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><div style="font-weight:600;font-size:14px">Adults</div><div style="font-size:11px;color:var(--text-sec)">12+ years</div></div>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <button type="button" class="pax-minus" data-type="adults" style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--card-border);font-size:16px;display:flex;align-items:center;justify-content:center;background:none">−</button>
+                  <span id="count-adults" style="font-weight:700;font-size:16px;min-width:16px;text-align:center">1</span>
+                  <button type="button" class="pax-plus" data-type="adults" style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--card-border);font-size:16px;display:flex;align-items:center;justify-content:center;background:none">+</button>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><div style="font-weight:600;font-size:14px">Children</div><div style="font-size:11px;color:var(--text-sec)">2–11 years</div></div>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <button type="button" class="pax-minus" data-type="children" style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--card-border);font-size:16px;display:flex;align-items:center;justify-content:center;background:none">−</button>
+                  <span id="count-children" style="font-weight:700;font-size:16px;min-width:16px;text-align:center">0</span>
+                  <button type="button" class="pax-plus" data-type="children" style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--card-border);font-size:16px;display:flex;align-items:center;justify-content:center;background:none">+</button>
+                </div>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center">
+                <div><div style="font-weight:600;font-size:14px">Infants</div><div style="font-size:11px;color:var(--text-sec)">Under 2 years</div></div>
+                <div style="display:flex;align-items:center;gap:12px">
+                  <button type="button" class="pax-minus" data-type="infants" style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--card-border);font-size:16px;display:flex;align-items:center;justify-content:center;background:none">−</button>
+                  <span id="count-infants" style="font-weight:700;font-size:16px;min-width:16px;text-align:center">0</span>
+                  <button type="button" class="pax-plus" data-type="infants" style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--card-border);font-size:16px;display:flex;align-items:center;justify-content:center;background:none">+</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" onclick="document.getElementById('passengers-popup').style.display='none'" style="width:100%;margin-top:16px;padding:10px;background:var(--purple-mid);color:#fff;border-radius:var(--radius-sm);font-weight:700;font-size:13px">Done</button>
+          </div>
+        </div>
+        <button type="submit" class="search-submit">
+          <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" style="display:none"/><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          Search Flights
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- ===== SPECIAL OFFERS ===== -->
+<section id="special-offers" class="section" style="padding:60px 0">
+  <div class="container">
+    <div class="text-center fade-in" style="margin-bottom:40px">
+      <p class="section-eyebrow">Limited Time</p>
+      <h2 class="section-title">Special Offers</h2>
+      <div class="divider" style="margin:16px auto"></div>
+    </div>
+    <div class="offers-grid fade-in">
+
+      <div class="offer-card">
+        <img class="offer-card-img" src="https://picsum.photos/seed/dubai-offer/800/500" alt="Dubai">
+        <div class="offer-card-content">
+          <span class="offer-badge">Hot Deal</span>
+          <h3>Riyadh → Dubai</h3>
+          <p>Escape to the City of Gold</p>
+          <div class="offer-price">From <strong>SAR 449</strong> return</div>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <img class="offer-card-img" src="https://picsum.photos/seed/london-offer/800/500" alt="London">
+        <div class="offer-card-content">
+          <span class="offer-badge">New Route</span>
+          <h3>Riyadh → London</h3>
+          <p>Direct flights, now available</p>
+          <div class="offer-price">From <strong>SAR 2,199</strong> return</div>
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <img class="offer-card-img" src="https://picsum.photos/seed/tokyo-offer/800/500" alt="Tokyo">
+        <div class="offer-card-content">
+          <span class="offer-badge">Flash Sale</span>
+          <h3>Riyadh → Tokyo</h3>
+          <p>Experience Japan this summer</p>
+          <div class="offer-price">From <strong>SAR 3,799</strong> return</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== DESTINATIONS ===== -->
+<section id="destinations" class="section">
+  <div class="container">
+    <div class="fade-in">
+      <p class="section-eyebrow">Explore the World</p>
+      <h2 class="section-title">Popular Destinations</h2>
+      <p class="section-sub">From the shores of the Mediterranean to the skylines of Asia — Riyadh Air connects you everywhere.</p>
+    </div>
+    <div class="dest-carousel-wrap">
+      <div class="dest-carousel" id="dest-track"></div>
+      <div class="carousel-nav">
+        <button class="carousel-btn" id="dest-prev" aria-label="Previous">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="carousel-btn" id="dest-next" aria-label="Next">
+          <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLIGHT STATUS ===== -->
+<section id="flight-status">
+  <div class="container">
+    <div class="flight-status-wrap">
+      <p class="section-eyebrow">Live Updates</p>
+      <h2 class="section-title">Flight Status</h2>
+      <p class="section-sub">Track any Riyadh Air flight in real time. Enter your flight number below.</p>
+      <div class="status-search">
+        <input type="text" id="status-input" placeholder="Enter flight number (e.g. RX101)" maxlength="8">
+        <button id="status-search-btn">Check Status</button>
+      </div>
+      <div id="status-result"></div>
+      <p style="margin-top:16px;font-size:11px;color:rgba(255,255,255,.35);text-align:center">Try: RX101, RX202, RX315, RX440, RX512, RX620</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DEPARTURE BOARD ===== -->
+<section id="departures" class="section">
+  <div class="container">
+    <div class="fade-in" style="margin-bottom:32px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+      <div>
+        <p class="section-eyebrow">King Khalid International Airport</p>
+        <h2 class="section-title" style="margin-bottom:0">Live Departures</h2>
+      </div>
+      <p style="font-size:13px;color:var(--text-sec)">Last updated: just now</p>
+    </div>
+    <div class="departure-board fade-in">
+      <div class="dep-board-header">
+        <div class="dep-dot"></div>
+        <h4>DEPARTURES — TERMINAL 1</h4>
+      </div>
+      <div class="dep-board-cols">
+        <div>Flight</div>
+        <div>Destination</div>
+        <div>Time</div>
+        <div>Gate</div>
+        <div>Status</div>
+        <div>Aircraft</div>
+      </div>
+      <div id="dep-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXPERIENCE / CABIN CLASSES ===== -->
+<section id="experience" class="section">
+  <div class="container">
+    <div class="text-center fade-in" style="margin-bottom:48px">
+      <p class="section-eyebrow">World-Class Comfort</p>
+      <h2 class="section-title">The Riyadh Air Experience</h2>
+      <div class="divider" style="margin:16px auto"></div>
+    </div>
+    <div class="experience-grid">
+
+      <div class="exp-card fade-in">
+        <div class="exp-card-img">
+          <img src="https://picsum.photos/seed/business-class/800/500" alt="Business Class">
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Business Class</h3>
+          <p>Lie-flat beds, award-winning cuisine, and bespoke service. Arrive refreshed and ready for what matters most.</p>
+        </div>
+      </div>
+
+      <div class="exp-card fade-in">
+        <div class="exp-card-img">
+          <img src="https://picsum.photos/seed/economy-cabin/800/500" alt="Economy Class">
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Economy Class</h3>
+          <p>Generous legroom, personalised entertainment, and warm Arabian hospitality — comfort redefined for all travellers.</p>
+        </div>
+      </div>
+
+      <div class="exp-card fade-in">
+        <div class="exp-card-img">
+          <img src="https://picsum.photos/seed/airline-dining/800/500" alt="Dining">
+        </div>
+        <div class="exp-card-body">
+          <div class="exp-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8zM6 1v3M10 1v3M14 1v3"/></svg>
+          </div>
+          <h3>Signature Dining</h3>
+          <p>Menus crafted by Michelin-star chefs, blending authentic Saudi flavours with international culinary artistry.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== SFEER LOYALTY ===== -->
+<section id="sfeer">
+  <div class="container">
+    <div class="sfeer-inner">
+
+      <div class="sfeer-text fade-in">
+        <p class="section-eyebrow">Loyalty Programme</p>
+        <h2 class="section-title">Sfeer — Your Journey, Rewarded</h2>
+        <p class="sfeer-desc">Every mile you fly earns you Sfeer Points — redeemable for flights, upgrades, hotel stays, and exclusive experiences. The more you travel, the richer the rewards.</p>
+
+        <div class="sfeer-tiers">
+          <div class="sfeer-tier">
+            <div class="tier-dot tier-silver"></div>
+            <div>
+              <h4>Silver</h4>
+              <p>Priority check-in · 1 free lounge visit per year</p>
+            </div>
+          </div>
+          <div class="sfeer-tier">
+            <div class="tier-dot tier-gold"></div>
+            <div>
+              <h4>Gold</h4>
+              <p>Lounge access · Extra baggage · Seat upgrades</p>
+            </div>
+          </div>
+          <div class="sfeer-tier">
+            <div class="tier-dot tier-platinum"></div>
+            <div>
+              <h4>Platinum</h4>
+              <p>Guaranteed upgrades · Dedicated concierge · Global partner benefits</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn" id="sfeer-join-btn">Join Sfeer Free →</button>
+          <button class="btn btn-outline" onclick="showToast('Sfeer details coming soon','default','⭐')">Learn More</button>
+        </div>
+      </div>
+
+      <div class="sfeer-visual fade-in">
+        <div class="sfeer-card">
+          <div class="sfeer-card-logo">RIYADH AIR</div>
+          <div class="sfeer-card-label">Sfeer Loyalty Card</div>
+          <div class="sfeer-card-no">•••• •••• •••• 4821</div>
+          <div class="sfeer-card-footer">
+            <div>
+              <div class="sfeer-card-member">MEMBER</div>
+              <div class="sfeer-card-name">Ahmed Al-Rashidi</div>
+            </div>
+            <div class="sfeer-card-tier">GOLD<br>
+              <span style="font-size:9px;letter-spacing:1px;font-weight:400;color:rgba(255,255,255,.5)">84,200 PTS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== APP DOWNLOAD ===== -->
+<section id="app-section" class="section">
+  <div class="container">
+    <div class="app-inner">
+
+      <div class="app-text fade-in">
+        <p class="section-eyebrow">The Riyadh Air App</p>
+        <h2 class="section-title">Your Journey<br>in Your Pocket</h2>
+        <p>Book flights, access your boarding pass, track bags, check in, and manage your Sfeer points — all from one beautifully designed app.</p>
+
+        <div class="app-features">
+          <div class="app-feature">
+            <div class="app-feature-icon">
+              <svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+            </div>
+            <div>
+              <h4>Mobile Boarding Pass</h4>
+              <p>Skip the queues — your pass, always at hand.</p>
+            </div>
+          </div>
+          <div class="app-feature">
+            <div class="app-feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <h4>Personalised Experience</h4>
+              <p>Seat preferences, meal choices, saved routes.</p>
+            </div>
+          </div>
+          <div class="app-feature">
+            <div class="app-feature-icon">
+              <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <div>
+              <h4>Real-Time Flight Alerts</h4>
+              <p>Gate changes, delays, and boarding notifications.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="app-store-btns">
+          <a href="#" class="store-btn">
+            <div class="store-btn-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+            </div>
+            <div class="store-btn-text">
+              <span class="store-btn-sub">Download on the</span>
+              <span class="store-btn-name">App Store</span>
+            </div>
+          </a>
+          <a href="#" class="store-btn">
+            <div class="store-btn-icon">
+              <svg viewBox="0 0 24 24"><path d="M3.18 23.76A2 2 0 0 1 2 22V2a2 2 0 0 1 1.18-1.76l11.65 11.65L3.18 23.76zM21.77 10.74l-2.65-1.53-2.93 2.93 2.93 2.93 2.66-1.53a2 2 0 0 0 0-3.8zM4.39 1.04l12.43 12.43-2.8 2.8L3.19.64a2 2 0 0 1 1.2.4zM3.19 23.36l10.83-10.83 2.8 2.8L4.39 22.96a2 2 0 0 1-1.2.4z"/></svg>
+            </div>
+            <div class="store-btn-text">
+              <span class="store-btn-sub">Get it on</span>
+              <span class="store-btn-name">Google Play</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="app-visual fade-in">
+        <div class="phone-mockup">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <div class="phone-app-header">
+              <h4>My Upcoming Trip</h4>
+              <div class="phone-app-flight">
+                <span class="phone-dest-big">RUH</span>
+                <span style="font-size:14px">→</span>
+                <span class="phone-dest-big">LHR</span>
+              </div>
+              <div style="margin-top:8px;font-size:9px;color:rgba(255,255,255,.6)">RX202 · 13:20 · Gate B7</div>
+            </div>
+            <div class="phone-card-mini">🎫 Boarding Pass Ready</div>
+            <div class="phone-bar" style="width:100%"></div>
+            <div class="phone-bar" style="width:80%"></div>
+            <div class="phone-card-mini">⭐ 84,200 Sfeer Points</div>
+            <div class="phone-bar" style="width:60%"></div>
+            <div class="phone-card-mini">🧳 Bag tracking: On board</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+
+    <!-- Newsletter -->
+    <div class="footer-newsletter fade-in">
+      <div class="footer-newsletter-inner">
+        <div>
+          <h3>Stay in the Know</h3>
+          <p>Exclusive deals, new routes, and travel inspiration — straight to your inbox.</p>
+        </div>
+        <form class="footer-nl-form" onsubmit="event.preventDefault();const i=this.querySelector('input');if(i.value.includes('@')){showToast('Subscribed! Welcome aboard.','success','✉️');i.value='';}else{showToast('Enter a valid email','error','📧')}">
+          <input type="email" placeholder="your@email.com">
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Links grid -->
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <h3>RIYADH AIR</h3>
+        <div class="footer-brand-ar">طيران الرياض</div>
+        <p>Saudi Arabia's premier airline, connecting the Kingdom to the world with elegance, pride, and unmatched hospitality.</p>
+        <div class="social-links">
+          <!-- Twitter/X -->
+          <a href="#" class="social-link" onclick="showToast('Twitter coming soon','default')">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.738l7.726-8.83L1.254 2.25H8.08l4.259 5.632zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" class="social-link" onclick="showToast('Instagram coming soon','default')">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <!-- LinkedIn -->
+          <a href="#" class="social-link" onclick="showToast('LinkedIn coming soon','default')">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <!-- YouTube -->
+          <a href="#" class="social-link" onclick="showToast('YouTube coming soon','default')">
+            <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.95C18.88 4 12 4 12 4s-6.88 0-8.59.47a2.78 2.78 0 0 0-1.95 1.95A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.5C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-2A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Book</h4>
+        <ul>
+          <li><a href="#">Flights</a></li>
+          <li><a href="#">Multi-City</a></li>
+          <li><a href="#">Group Bookings</a></li>
+          <li><a href="#">Manage Booking</a></li>
+          <li><a href="#">Online Check-in</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Destinations</h4>
+        <ul>
+          <li><a href="#">Middle East</a></li>
+          <li><a href="#">Europe</a></li>
+          <li><a href="#">Asia Pacific</a></li>
+          <li><a href="#">Americas</a></li>
+          <li><a href="#">Africa</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Experience</h4>
+        <ul>
+          <li><a href="#">Business Class</a></li>
+          <li><a href="#">Economy Class</a></li>
+          <li><a href="#">Dining</a></li>
+          <li><a href="#">Entertainment</a></li>
+          <li><a href="#">Lounges</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#flight-status">Flight Status</a></li>
+          <li><a href="#">Baggage Policy</a></li>
+          <li><a href="#">Special Assistance</a></li>
+          <li><a href="#">Travel Information</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>© 2025 Riyadh Air · طيران الرياض. All rights reserved. Registered in the Kingdom of Saudi Arabia.</p>
+      <div class="footer-certs">
+        <span class="cert-badge">IATA</span>
+        <span class="cert-badge">GCAA</span>
+        <span class="cert-badge">ISO 9001</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ===== COOKIE BANNER ===== -->
+<div id="cookie-banner">
+  <p>We use cookies to improve your experience. <a href="#">Learn more</a>.</p>
+  <div class="cookie-btns">
+    <button class="btn btn-sm" id="cookie-accept">Accept All</button>
+    <button class="btn btn-outline btn-sm" id="cookie-decline" style="border-color:rgba(255,255,255,.4);color:#fff">Decline</button>
+  </div>
+</div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button id="back-to-top" aria-label="Back to top">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
